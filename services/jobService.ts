@@ -3,6 +3,646 @@ import { JobPosting, LinkedInPost } from '../types';
 // Active job postings
 const MOCK_JOBS: JobPosting[] = [
   {
+    id: 'talent-acquisition-manager-toronto',
+    ref: 'CG-2026-081',
+    discipline: 'corporate',
+    title: 'Talent Acquisition Manager',
+    location: 'Toronto, ON',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$114,000 - $138,000 CAD + 10% annual bonus',
+    summary:
+      'Talent Acquisition Manager for a growing mid-sized organization in Toronto. Own full-cycle recruitment with a focus on high-volume corporate and operational hiring, partner with hiring managers, and lead a team of three recruiters.',
+    description: `A growing mid-sized organization in Toronto is hiring a Talent Acquisition Manager to lead recruitment across the business. You would report to the Director of Human Resources, work closely with hiring managers, and manage a team of three recruiters.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Toronto.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on high-volume corporate and operational hiring
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a team of three recruiters
+- Track and report on time to fill, quality of hire and offer acceptance
+- Partner with leadership on workforce planning for a year of steady growth
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 6+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $114,000 - $138,000 CAD
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on high-volume corporate and operational hiring',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a team of three recruiters',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Partner with leadership on workforce planning for a year of steady growth',
+    ],
+    requirements: [
+      '6+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:00:00.000Z').toISOString(),
+  },
+  {
+    id: 'recruitment-manager-vancouver',
+    ref: 'CG-2026-082',
+    discipline: 'corporate',
+    title: 'Recruitment Manager',
+    location: 'Vancouver, BC',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$112,000 - $136,000 CAD + 10% annual bonus',
+    summary:
+      'Recruitment Manager for an established Vancouver employer with several BC locations. Own full-cycle recruitment with a focus on hiring across head office and regional sites, partner with hiring managers, and lead two recruiters and a recruitment coordinator.',
+    description: `An established Vancouver employer with several BC locations is hiring a Recruitment Manager to lead recruitment across the business. You would report to the VP of People, work closely with hiring managers, and manage two recruiters and a recruitment coordinator.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Vancouver.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on hiring across head office and regional sites
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop two recruiters and a recruitment coordinator
+- Track and report on time to fill, quality of hire and offer acceptance
+- Run recruitment across several BC locations from the Vancouver office
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 6+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $112,000 - $136,000 CAD
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on hiring across head office and regional sites',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop two recruiters and a recruitment coordinator',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Run recruitment across several BC locations from the Vancouver office',
+    ],
+    requirements: [
+      '6+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:05:00.000Z').toISOString(),
+  },
+  {
+    id: 'hr-and-recruitment-manager-calgary',
+    ref: 'CG-2026-083',
+    discipline: 'corporate',
+    title: 'Human Resources and Recruitment Manager',
+    location: 'Calgary, AB',
+    type: 'Full-time · Onsite · Permanent',
+    salary: '$120,000 - $144,000 CAD + 12% annual bonus',
+    summary:
+      'Human Resources and Recruitment Manager for a growing Calgary company. Own full-cycle recruitment with a focus on building the people function while it scales, partner with hiring managers, and lead a small HR and recruiting team.',
+    description: `A growing Calgary company is hiring a Human Resources and Recruitment Manager to lead recruitment across the business. You would report to the Chief Operating Officer, work closely with hiring managers, and manage a small HR and recruiting team.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Onsite, based in Calgary.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on building the people function while it scales
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a small HR and recruiting team
+- Track and report on time to fill, quality of hire and offer acceptance
+- Own core HR programs (onboarding, policy, employee relations) alongside recruitment
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 7+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $120,000 - $144,000 CAD
+- Annual bonus of up to 12%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on building the people function while it scales',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a small HR and recruiting team',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Own core HR programs (onboarding, policy, employee relations) alongside recruitment',
+    ],
+    requirements: [
+      '7+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:10:00.000Z').toISOString(),
+  },
+  {
+    id: 'senior-talent-acquisition-partner-edmonton',
+    ref: 'CG-2026-084',
+    discipline: 'corporate',
+    title: 'Senior Talent Acquisition Partner',
+    location: 'Edmonton, AB',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$102,000 - $120,000 CAD + 8% annual bonus',
+    summary:
+      'Senior Talent Acquisition Partner for a well-established Edmonton organization. Own full-cycle recruitment with a focus on senior, specialized and leadership hiring, partner with hiring managers, and mentor a recruiting team of four.',
+    description: `A well-established Edmonton organization is hiring a Senior Talent Acquisition Partner to lead recruitment across the business. You would report to the Talent Acquisition Manager, work closely with hiring managers, and mentor a recruiting team of four.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Edmonton.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on senior, specialized and leadership hiring
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Mentor and coach a recruiting team of four
+- Track and report on time to fill, quality of hire and offer acceptance
+- Lead hiring for senior and hard-to-fill roles and mentor junior recruiters
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 5+ years of full-cycle recruitment, with team leadership or mentoring
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $102,000 - $120,000 CAD
+- Annual bonus of up to 8%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on senior, specialized and leadership hiring',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Mentor and coach a recruiting team of four',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Lead hiring for senior and hard-to-fill roles and mentor junior recruiters',
+    ],
+    requirements: [
+      '5+ years of full-cycle recruitment, with team leadership or mentoring',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:15:00.000Z').toISOString(),
+  },
+  {
+    id: 'head-of-talent-acquisition-mississauga',
+    ref: 'CG-2026-085',
+    discipline: 'corporate',
+    title: 'Head of Talent Acquisition',
+    location: 'Mississauga, ON',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$150,000 - $180,000 CAD + 15% annual bonus',
+    summary:
+      'Head of Talent Acquisition for a multi-site organization headquartered in Mississauga. Own full-cycle recruitment with a focus on scaling recruitment across multiple sites, partner with hiring managers, and lead a talent acquisition team of six.',
+    description: `A multi-site organization headquartered in Mississauga is hiring a Head of Talent Acquisition to lead recruitment across the business. You would report to the VP of Human Resources, work closely with hiring managers, and manage a talent acquisition team of six.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Mississauga.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on scaling recruitment across multiple sites
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a talent acquisition team of six
+- Track and report on time to fill, quality of hire and offer acceptance
+- Set the talent acquisition strategy, budget and agency relationships for the business
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 8+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $150,000 - $180,000 CAD
+- Annual bonus of up to 15%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on scaling recruitment across multiple sites',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a talent acquisition team of six',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Set the talent acquisition strategy, budget and agency relationships for the business',
+    ],
+    requirements: [
+      '8+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:20:00.000Z').toISOString(),
+  },
+  {
+    id: 'talent-acquisition-lead-ottawa',
+    ref: 'CG-2026-086',
+    discipline: 'corporate',
+    title: 'Talent Acquisition Lead',
+    location: 'Ottawa, ON',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$108,000 - $130,000 CAD + 10% annual bonus',
+    summary:
+      'Talent Acquisition Lead for a growing Ottawa organization. Own full-cycle recruitment with a focus on professional and technical hiring, partner with hiring managers, and lead two recruiters.',
+    description: `A growing Ottawa organization is hiring a Talent Acquisition Lead to lead recruitment across the business. You would report to the Director of People and Culture, work closely with hiring managers, and manage two recruiters.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Ottawa.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on professional and technical hiring
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop two recruiters
+- Track and report on time to fill, quality of hire and offer acceptance
+- Stand up structured interviewing and hiring manager training
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 5+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- CHRP or CHRL an asset
+
+**Compensation**
+
+- $108,000 - $130,000 CAD
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CHRP/CHRL or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on professional and technical hiring',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop two recruiters',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Stand up structured interviewing and hiring manager training',
+    ],
+    requirements: [
+      '5+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'CHRP or CHRL an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:25:00.000Z').toISOString(),
+  },
+  {
+    id: 'people-and-talent-manager-montreal',
+    ref: 'CG-2026-087',
+    discipline: 'corporate',
+    title: 'People and Talent Manager',
+    location: 'Montreal, QC',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$106,000 - $126,000 CAD + 10% annual bonus',
+    summary:
+      'People and Talent Manager for an established Montreal company. Own full-cycle recruitment with a focus on bilingual hiring across the business, partner with hiring managers, and lead a recruiter and an HR coordinator.',
+    description: `An established Montreal company is hiring a People and Talent Manager to lead recruitment across the business. You would report to the Director of Human Resources, work closely with hiring managers, and manage a recruiter and an HR coordinator.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Montreal.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on bilingual hiring across the business
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a recruiter and an HR coordinator
+- Track and report on time to fill, quality of hire and offer acceptance
+- Recruit in English and French and keep hiring practices aligned with Quebec requirements
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 6+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Fluent in French and English
+- CHRP, CHRL or CRHA an asset
+
+**Compensation**
+
+- $106,000 - $126,000 CAD
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- RRSP matching
+- Paid vacation and personal days
+- Professional development budget (CRHA or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on bilingual hiring across the business',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a recruiter and an HR coordinator',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Recruit in English and French and keep hiring practices aligned with Quebec requirements',
+    ],
+    requirements: [
+      '6+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Fluent in French and English',
+      'CHRP, CHRL or CRHA an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:30:00.000Z').toISOString(),
+  },
+  {
+    id: 'recruiting-manager-chicago',
+    ref: 'CG-2026-088',
+    discipline: 'corporate',
+    title: 'Recruiting Manager',
+    location: 'Chicago, IL',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$108,000 - $138,000 + 10% annual bonus',
+    summary:
+      'Recruiting Manager for a growing Chicago company. Own full-cycle recruitment with a focus on corporate and operational hiring, partner with hiring managers, and lead a team of three recruiters.',
+    description: `A growing Chicago company is hiring a Recruiting Manager to lead recruitment across the business. You would report to the Head of People, work closely with hiring managers, and manage a team of three recruiters.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Chicago.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on corporate and operational hiring
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a team of three recruiters
+- Track and report on time to fill, quality of hire and offer acceptance
+- Build a recruiting operation that keeps pace with growth across several departments
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 6+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- SHRM-CP, SHRM-SCP or similar an asset
+
+**Compensation**
+
+- $108,000 - $138,000
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- 401(k) with matching
+- Paid vacation and personal days
+- Professional development budget (SHRM or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on corporate and operational hiring',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a team of three recruiters',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Build a recruiting operation that keeps pace with growth across several departments',
+    ],
+    requirements: [
+      '6+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'SHRM-CP, SHRM-SCP or similar an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:35:00.000Z').toISOString(),
+  },
+  {
+    id: 'talent-acquisition-manager-dallas',
+    ref: 'CG-2026-089',
+    discipline: 'corporate',
+    title: 'Talent Acquisition Manager',
+    location: 'Dallas, TX',
+    type: 'Full-time · Onsite · Permanent',
+    salary: '$110,000 - $135,000 + 10% annual bonus',
+    summary:
+      'Talent Acquisition Manager for an established Dallas-Fort Worth employer. Own full-cycle recruitment with a focus on volume and professional hiring, partner with hiring managers, and lead four recruiters and a sourcer.',
+    description: `An established Dallas-Fort Worth employer is hiring a Talent Acquisition Manager to lead recruitment across the business. You would report to the Director of Human Resources, work closely with hiring managers, and manage four recruiters and a sourcer.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Onsite, based in Dallas.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on volume and professional hiring
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop four recruiters and a sourcer
+- Track and report on time to fill, quality of hire and offer acceptance
+- Lead high-volume and professional hiring for the DFW headquarters and field locations
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 6+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- SHRM-CP, SHRM-SCP or similar an asset
+
+**Compensation**
+
+- $110,000 - $135,000
+- Annual bonus of up to 10%
+- Health, dental and vision benefits
+- 401(k) with matching
+- Paid vacation and personal days
+- Professional development budget (SHRM or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on volume and professional hiring',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop four recruiters and a sourcer',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Lead high-volume and professional hiring for the DFW headquarters and field locations',
+    ],
+    requirements: [
+      '6+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'SHRM-CP, SHRM-SCP or similar an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:40:00.000Z').toISOString(),
+  },
+  {
+    id: 'senior-recruitment-manager-denver',
+    ref: 'CG-2026-090',
+    discipline: 'corporate',
+    title: 'Senior Recruitment Manager',
+    location: 'Denver, CO',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$126,000 - $150,000 + 12% annual bonus',
+    summary:
+      'Senior Recruitment Manager for a fast-growing Denver organization. Own full-cycle recruitment with a focus on scaling hiring across a growing region, partner with hiring managers, and lead a team of five recruiters.',
+    description: `A fast-growing Denver organization is hiring a Senior Recruitment Manager to lead recruitment across the business. You would report to the VP of People, work closely with hiring managers, and manage a team of five recruiters.
+
+This is a hands-on leadership role for a recruiter who still likes to fill roles and wants to shape how a company hires.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Denver.
+
+**What you'll be doing**
+
+- Own full-cycle recruitment with a focus on scaling hiring across a growing region
+- Partner with hiring managers on intake, job design and interview process
+- Build sourcing strategies and talent pipelines for hard-to-fill roles
+- Lead, coach and develop a team of five recruiters
+- Track and report on time to fill, quality of hire and offer acceptance
+- Own recruiting metrics, budget and vendor relationships across the region
+- Improve candidate experience and the employer brand on careers pages and job boards
+- Manage agency and job board relationships
+
+**What we're looking for**
+
+- 8+ years of full-cycle recruitment, with at least 2 years leading recruiters
+- Strong sourcing skills across professional and operational roles
+- Experience with an ATS and recruiting metrics
+- Confident partnering with senior leaders and hiring managers
+- Broader HR generalist experience is an asset
+- SHRM-CP, SHRM-SCP or similar an asset
+
+**Compensation**
+
+- $126,000 - $150,000
+- Annual bonus of up to 12%
+- Health, dental and vision benefits
+- 401(k) with matching
+- Paid vacation and personal days
+- Professional development budget (SHRM or similar supported)`,
+    responsibilities: [
+      'Own full-cycle recruitment with a focus on scaling hiring across a growing region',
+      'Partner with hiring managers on intake, job design and interview process',
+      'Build sourcing strategies and talent pipelines for hard-to-fill roles',
+      'Lead, coach and develop a team of five recruiters',
+      'Track and report on time to fill, quality of hire and offer acceptance',
+      'Own recruiting metrics, budget and vendor relationships across the region',
+    ],
+    requirements: [
+      '8+ years of full-cycle recruitment, with at least 2 years leading recruiters',
+      'Strong sourcing skills across professional and operational roles',
+      'Experience with an ATS and recruiting metrics',
+      'Confident partnering with senior leaders and hiring managers',
+      'Broader HR generalist experience is an asset',
+      'SHRM-CP, SHRM-SCP or similar an asset',
+    ],
+    createdAt: new Date('2026-11-25T17:45:00.000Z').toISOString(),
+  },
+  {
     id: 'director-national-accounts-dallas',
     ref: 'CG-2026-080',
     discipline: 'corporate',
