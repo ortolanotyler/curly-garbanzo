@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Section } from '../types';
-import { Building2, Phone, Mail, ArrowRight, Loader2, ArrowUpRight, Linkedin, type LucideIcon } from 'lucide-react';
+import { Building2, Phone, Mail, ArrowRight, Loader2, type LucideIcon } from 'lucide-react';
 
 type InquiryType = 'hiring' | 'candidate' | 'other';
 
@@ -155,29 +155,6 @@ const Contact: React.FC = () => {
                 </ContactRow>
               </div>
 
-              {/* Social */}
-              <a
-                href="https://www.linkedin.com/company/thecertusgroupofcompanies"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-auto pt-6 border-t border-white/10 flex items-center justify-between"
-              >
-                <div className="flex flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40 mb-1">
-                    Network
-                  </span>
-                  <span className="text-sm font-medium text-white group-hover:text-brand-silver transition-colors flex items-center gap-2">
-                    Follow on LinkedIn
-                    <ArrowUpRight
-                      size={14}
-                      className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                    />
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-sm border border-white/10 flex items-center justify-center text-white/70 group-hover:border-white/40 group-hover:text-white transition-all">
-                  <Linkedin size={16} strokeWidth={1.5} />
-                </div>
-              </a>
             </div>
           </aside>
 
