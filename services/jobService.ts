@@ -3,6 +3,64 @@ import { JobPosting, LinkedInPost } from '../types';
 // Active job postings
 const MOCK_JOBS: JobPosting[] = [
   {
+    id: 'financial-controller-burlington',
+    ref: 'CG-2026-091',
+    discipline: 'corporate',
+    title: 'Financial Controller',
+    location: 'Burlington, ON',
+    type: 'Full-time · Hybrid · Permanent',
+    salary: '$132,000 - $180,000 CAD + annual bonus',
+    summary:
+      'Financial Controller for an established organization in Burlington. Own the month-end close, financial reporting, budgeting, and internal controls, and lead a small accounting team.',
+    description: `An established, growing organization in Burlington is hiring a Financial Controller to lead its accounting function. You would report to the CFO or VP of Finance and own the month-end close, financial reporting, and the controls behind them.
+
+**Schedule & location**
+
+Permanent, full-time. Hybrid, based in Burlington, ON.
+
+**What you'll be doing**
+
+- Own full-cycle accounting and a timely, accurate month-end and year-end close
+- Prepare monthly financial statements and management reporting
+- Lead the annual budget, forecasts, and cash-flow management
+- Maintain internal controls and accounting policies, and improve processes
+- Manage the external audit and work with auditors and tax advisors
+- Lead and develop a small accounting team
+
+**What we're looking for**
+
+- CPA designation with 5+ years of progressive accounting experience
+- Strong working knowledge of ASPE/IFRS and internal controls
+- Experience owning the month-end close
+- Advanced Excel and experience with an ERP system
+- Prior experience leading or mentoring staff
+- Clear communicator who works well across departments
+
+**Compensation & benefits**
+
+- $132,000 - $180,000 CAD
+- Annual bonus
+- Health, dental, and vision benefits
+- RRSP matching
+- Hybrid schedule`,
+    responsibilities: [
+      'Own full-cycle accounting and the month-end and year-end close',
+      'Prepare monthly financial statements and management reporting',
+      'Lead budgeting, forecasting, and cash-flow management',
+      'Maintain internal controls, accounting policies, and process improvements',
+      'Manage the external audit and auditor/tax-advisor relationships',
+      'Lead and develop a small accounting team',
+    ],
+    requirements: [
+      'CPA designation with 5+ years of progressive accounting experience',
+      'Strong knowledge of ASPE/IFRS and internal controls',
+      'Experience owning the month-end close',
+      'Advanced Excel and ERP experience',
+      'Experience leading or mentoring staff',
+    ],
+    createdAt: new Date('2026-11-26T22:00:00.000Z').toISOString(),
+  },
+  {
     id: 'talent-acquisition-manager-toronto',
     ref: 'CG-2026-081',
     discipline: 'corporate',
