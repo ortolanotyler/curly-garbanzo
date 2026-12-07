@@ -305,10 +305,17 @@ function buildBlogIndexBodyHtml(posts: BlogPost[]): string {
 
 // Real homepage hero copy (components/Hero.tsx) so the crawlable text matches
 // what a visitor actually reads, not placeholder marketing copy.
-const HOMEPAGE_BODY_HTML = `<div id="root"><main>
+// Every open job linked straight from the homepage, so Google reaches each job
+// page from the strongest page on the site, not only via /jobs and the sitemap
+// (7 Dec indexing audit). Hidden for JS visitors like all of .ssr-fallback.
+const homepageBodyHtml = (jobs: JobPosting[]) => `<div id="root"><main>
       <h1>Shared services executive search</h1>
       <p>Certus Corporate Search is part of The Certus Group of Companies Inc. Founded in 2008, The Certus Group has been operating in the recruitment and search space for over 15 years. Our Corporate division specializes in connecting finance, HR, sales, and executive professionals with leading employers across North America. We understand the urgency, confidentiality, and business-critical demands of leadership hiring, and we deliver talent that keeps teams performing and organizations growing.</p>
       <p><a href="/jobs">View open roles</a> &middot; <a href="/submit-resume">Submit your resume</a> &middot; <a href="/blog">Insights</a></p>
+      <h2>Open roles</h2>
+      <ul>
+        ${jobs.map((j) => `<li><a href="/jobs/${escAttr(String(j.id))}">${escText(j.title)} &middot; ${escText(j.location)}</a></li>`).join('\n        ')}
+      </ul>
     </main></div>`;
 
 async function main() {
@@ -358,7 +365,7 @@ async function main() {
   // Homepage itself - same emptiness bug, confirmed live (curl showed an empty
   // #root). Patch dist/index.html in place with the real hero copy; head tags
   // are already correct from the raw vite build, so only the body needs it.
-  await fs.writeFile(DIST_HTML, injectBody(template, HOMEPAGE_BODY_HTML), 'utf8');
+  await fs.writeFile(DIST_HTML, injectBody(template, homepageBodyHtml(jobs)), 'utf8');
 
   console.log(`[prerender-jobs] Wrote ${jobs.length} per-job pages → dist/jobs/<id>/index.html (base ${SITE_URL}).`);
   console.log(`[prerender-jobs] Wrote ${routes.length} static route pages → ${routes.map((r) => r.path).join(', ')}`);
