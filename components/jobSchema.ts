@@ -14,13 +14,49 @@ const US_STATES = new Set([
   'RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC',
 ]);
 
-// Best-guess country from a "City, ST" string. Handles parenthetical / remote
-// annotations like "Buffalo, NY (Remote)" and "Remote (US)". Defaults to CA (HQ market).
+// Full state / province names, so a location written out in words
+// ("Michigan (Remote)", "Remote (GTA-based)") gets the right region and
+// country. Before 2026-12-07 those fell through to Ontario, Canada.
+const US_STATE_NAMES: Record<string, string> = {
+  alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',connecticut:'CT',
+  delaware:'DE',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',illinois:'IL',indiana:'IN',iowa:'IA',
+  kansas:'KS',kentucky:'KY',louisiana:'LA',maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',
+  minnesota:'MN',mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV',
+  'new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY','north carolina':'NC',
+  'north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',pennsylvania:'PA','rhode island':'RI',
+  'south carolina':'SC','south dakota':'SD',tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',
+  virginia:'VA',washington:'WA','west virginia':'WV',wisconsin:'WI',wyoming:'WY',
+};
+const CA_PROVINCE_NAMES: Record<string, string> = {
+  ontario:'ON',quebec:'QC','british columbia':'BC',alberta:'AB',manitoba:'MB',saskatchewan:'SK',
+  'nova scotia':'NS','new brunswick':'NB','newfoundland':'NL','prince edward island':'PE',
+};
+const CA_PROVINCES = new Set(Object.values(CA_PROVINCE_NAMES));
+const REGION_NAMES: Record<string, string> = Object.fromEntries(
+  [...Object.entries(US_STATE_NAMES), ...Object.entries(CA_PROVINCE_NAMES)].map(([n, c]) => [c, n.replace(/\b\w/g, (x) => x.toUpperCase())]),
+);
+const nameRe = (n: string) => new RegExp(`\\b${n}\\b`, 'i');
+
+// Region code from a location string: "City, ST" first, then a state or
+// province written out in full, then GTA/Toronto = ON. '' if none found.
+export const guessRegion = (location?: string): string => {
+  if (!location) return '';
+  const code = (location.split(',')[1] || '').replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase();
+  if (US_STATES.has(code) || CA_PROVINCES.has(code)) return code;
+  // Longest names first, so "West Virginia" wins over "Virginia".
+  const all = [...Object.entries(US_STATE_NAMES), ...Object.entries(CA_PROVINCE_NAMES)].sort((a, b) => b[0].length - a[0].length);
+  for (const [n, c] of all) if (nameRe(n).test(location)) return c;
+  if (/\b(gta|toronto)\b/i.test(location)) return 'ON';
+  return '';
+};
+
+// Best-guess country from a location string. Handles parenthetical / remote
+// annotations like "Buffalo, NY (Remote)", "Remote (US)" and "Michigan (Remote)".
+// Defaults to CA (HQ market).
 export const guessCountry = (location?: string): string => {
   if (!location) return 'CA';
   if (/\b(?:us|usa)\s*\)|\bunited states\b/i.test(location)) return 'US';
-  const region = (location.split(',')[1] || '').replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase();
-  return US_STATES.has(region) ? 'US' : 'CA';
+  return US_STATES.has(guessRegion(location)) ? 'US' : 'CA';
 };
 
 // Pull numbers out of a salary string. "$180,000 - $220,000" → [180000, 220000].
@@ -65,15 +101,26 @@ export function buildJobPostingSchema(job: JobPosting, baseUrl: string): Record<
   const country = guessCountry(job.location);
   const salaryNums = parseSalary(job.salary);
   const isRemote = /\bremote\b/i.test(job.location || '');
-  const locality = job.location?.split(',')[0]?.trim() || '';
-  // A real, mappable city — not a "Remote (US)"-style string with no city.
-  // A location does NOT need a comma to be a real place: "Greater Toronto Area"
-  // and "Ontario" are both mappable, and requiring one emitted a JobPosting with
-  // neither jobLocation nor jobLocationType -- invalid, so Google Jobs drops it.
-  // Anything that isn't a remote-only string is treated as a physical location.
-  const hasPhysicalLocation = !!locality && !/^remote/i.test(locality);
-  const addressRegion = (job.location?.split(',')[1] || '').replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase();
-  const applicantCountry = { '@type': 'Country', name: country === 'CA' ? 'Canada' : 'United States' };
+  const region = guessRegion(job.location);
+  // "Michigan (Remote)" -> "Michigan"; "Remote (GTA-based)" -> "Remote".
+  const firstPart = (job.location?.split(',')[0] || '').replace(/\(.*?\)/g, '').trim();
+  const gtaBased = /\bgta\b/i.test(job.location || '');
+  // A real, mappable place -- not "Remote ..." and not just a state/province
+  // name (a remote territory role has no office to map). A GTA-based remote
+  // role maps to the GTA so Google doesn't show it as open to all of Canada.
+  // A location does NOT need a comma to be a real place: "Greater Toronto
+  // Area" and "Ontario" are mappable; a JobPosting with neither jobLocation nor
+  // jobLocationType is invalid and Google Jobs drops it.
+  const isRegionOnly = !!firstPart && !!(US_STATE_NAMES[firstPart.toLowerCase()] || CA_PROVINCE_NAMES[firstPart.toLowerCase()]);
+  const locality = gtaBased && /^remote/i.test(firstPart) ? 'Greater Toronto Area' : firstPart;
+  const hasPhysicalLocation = !!locality && !/^remote/i.test(locality) && !(isRemote && isRegionOnly);
+  const addressRegion = region || (country === 'CA' ? 'ON' : '');
+  // Remote roles tied to one state/province say so; otherwise the country.
+  const applicantCountry = isRemote && region && !gtaBased && REGION_NAMES[region] && (isRegionOnly || /^remote/i.test(firstPart))
+    ? { '@type': 'State', name: REGION_NAMES[region] }
+    : gtaBased
+      ? { '@type': 'State', name: 'Ontario' }
+      : { '@type': 'Country', name: country === 'CA' ? 'Canada' : 'United States' };
 
   const baseSalary = salaryNums.length
     ? {
@@ -114,7 +161,7 @@ export function buildJobPostingSchema(job: JobPosting, baseUrl: string): Record<
             address: {
               '@type': 'PostalAddress',
               addressLocality: locality,
-              addressRegion: addressRegion || (country === 'CA' ? 'ON' : ''),
+              addressRegion,
               addressCountry: country,
             },
           },
